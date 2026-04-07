@@ -1,7 +1,7 @@
 const express=require('express');
 const app=express();
 const mg=require('mongoose');
-const {nanoid}=require('nanoid');
+const {nanoid}=require('nanoid');  //for generate random stringss
 const cors=require('cors');
 require('dotenv').config();
 
@@ -16,13 +16,14 @@ const urlSchema=new mg.Schema({
     originalUrl:String,
     shortenedUrl:String
 });
+
 const Url=mg.model('Url', urlSchema);
 
 app.post('/shortUrl',async(req,res)=>{
     let {urlOrignal}=req.body;
     const shorturl=nanoid(5);
     if(!(urlOrignal.startsWith('http'))){
-        urlOrignal='http://'+urlOrignal;
+        urlOrignal='http://'+urlOrignal;  // because of like send google.com then does not any url google.com then we add http
     }
     await Url.create({
         originalUrl:urlOrignal,
